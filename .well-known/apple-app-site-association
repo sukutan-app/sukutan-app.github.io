@@ -1,1 +1,12 @@
-
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["53KPG54DRU.com.itosiba.Sukutan.Business"],
+        "components": [
+          { "/": "/biz/license*", "comment": "スクたん Biz のライセンスのリンク" }
+        ]
+      }
+    ]
+  }
+}

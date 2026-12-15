@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>スクたん Biz ライセンス</title>
+<!--
+  スクたん Biz のライセンスのリンク（https://ホスト/biz/license#code=SK1.…）。
+  アプリが入っていれば iPhone がこのページを開かずにアプリを開く（ユニバーサルリンク）。
+  ここが表示されるのは、アプリがまだ無いとき・PC で開いたとき・同じサイト内から開いたとき。
+
+  ★外部の読み込み（解析・フォント・画像）を足さないこと★ コードは # のうしろにあり、
+    サーバーにもどこにも送らない（«データの収集なし»）。
+  ★APP_STORE_URL★ App Store Connect の «App 情報» の Apple ID を入れる（非表示配信は検索に出ない）。
+-->
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0; padding: 40px 24px 48px;
+    font-family: -apple-system, "Hiragino Sans", sans-serif;
+    background: #f3f1ec; color: #1d2433;
+    line-height: 1.6;
+  }
+  main { max-width: 420px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 24px; }
+  .card {
+    background: #fff; border-radius: 18px; padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.06); margin-bottom: 16px;
+  }
+  .step { font-size: 13px; color: #6b7280; font-weight: 600; margin: 0 0 4px; }
+  .card p { margin: 0 0 14px; font-size: 15px; }
+  a.button, button {
+    display: block; width: 100%; box-sizing: border-box;
+    padding: 14px; border-radius: 999px; border: none;
+    font-size: 16px; font-weight: 700; text-align: center; text-decoration: none;
+    background: #2f7f62; color: #fff; cursor: pointer; font-family: inherit;
+  }
+  .secondary { background: #e6e3dc; color: #1d2433; }
+  .note { font-size: 13px; color: #6b7280; }
+  .error { color: #b54a2c; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>スクたん Biz</h1>
+
+  <div id="missing" class="card" hidden>
+    <p class="error">リンクにライセンスのコードが入っていません。届いたリンクをもう一度開いてください。</p>
+  </div>
+
+  <div id="desktop" class="card" hidden>
+    <p>iPhone で開いてください。</p>
+  </div>
+
+  <div id="steps" hidden>
+    <div class="card">
+      <p class="step">1</p>
+      <p>アプリを入れます。</p>
+      <a id="store" class="button secondary" href="#">App Store を開く</a>
+    </div>
+    <div class="card">
+      <p class="step">2</p>
+      <p>アプリを入れたら、ライセンスを読み込みます。</p>
+      <a id="open" class="button" href="#">アプリで開く</a>
+    </div>
+    <div class="card">
+      <p class="note">開けないときは、コードをコピーして、アプリのプロフィール → ライセンス → «コードを貼り付ける» を押してください。</p>
+      <button id="copy" class="secondary">コードをコピー</button>
+    </div>
+  </div>
+</main>
+<script>
+  // App Store のページ（非表示配信のリンク）。例：https://apps.apple.com/jp/app/id1234567890
+  var APP_STORE_URL = "";
+
+  function readCode() {
+    var sources = [location.hash.replace(/^#/, ""), location.search.replace(/^\?/, "")];
+    for (var i = 0; i < sources.length; i++) {
+      var value = new URLSearchParams(sources[i]).get("code");
+      if (value && /^SK1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value)) return value;
+    }
+    return null;
+  }
+
+  var code = readCode();
+  var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (!code) {
+    document.getElementById("missing").hidden = false;
+  } else if (!isiOS) {
+    document.getElementById("desktop").hidden = false;
+  } else {
+    document.getElementById("steps").hidden = false;
+    document.getElementById("open").href = "sukutanbiz://license?code=" + encodeURIComponent(code);
+    var store = document.getElementById("store");
+    if (APP_STORE_URL) { store.href = APP_STORE_URL; } else { store.parentNode.hidden = true; }
+    var copy = document.getElementById("copy");
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(code).then(function () { copy.textContent = "コピーしました"; });
+    });
+  }
+</script>
+</body>
+</html>

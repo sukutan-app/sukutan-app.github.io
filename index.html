@@ -11,7 +11,7 @@
 <meta property="og:description" content="赤シートで隠して覚える、TOEIC 英単語アプリ。">
 <meta property="og:image" content="https://sukutan-app.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3efe9">
+<meta name="theme-color" content="#f5f2ee">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!--
   TikTok などのプロフィールに貼るリンクページ。
@@ -32,7 +32,7 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f3efe9;
+    --bg: #f5f2ee;
     --ink: #16214a;
     --sub: #6a6e7e;
     --accent: #e04a2c;
@@ -103,6 +103,56 @@
     box-shadow: 0 0 0 1px rgba(22,33,74,.05), 0 10px 26px rgba(22,33,74,.12);
   }
   .swipe { text-align: center; font-size: 12px; color: var(--sub); margin: -8px 0 0; }
+
+  .qr, .visual, .nav { display: none; }
+
+  /* ───── PC など横に広い画面 ───── */
+  @media (min-width: 900px) {
+    main { max-width: 1160px; padding: 24px 48px 64px; }
+    .top { padding: 0; }
+    .layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      align-items: center; gap: 40px; margin-top: 8px;
+    }
+    .hero { text-align: left; padding: 0; }
+    .icon { margin: 0 0 22px; width: 96px; height: 96px; border-radius: 22px; }
+    h1 { font-size: 52px; letter-spacing: .02em; }
+    .lead { font-size: 18px; margin-top: 10px; }
+    .chips { justify-content: flex-start; margin-top: 18px; }
+    .chip { font-size: 13px; padding: 6px 14px; }
+    .get { display: inline-flex; margin: 30px 0 0; padding: 0 36px; height: 58px; }
+    .get:hover { transform: translateY(-2px); }
+    .note { text-align: left; }
+    .qr {
+      display: flex; align-items: center; gap: 18px; margin-top: 26px;
+      padding: 14px 22px 14px 14px; width: fit-content;
+      background: var(--card); border-radius: 20px; box-shadow: 0 3px 14px rgba(22,33,74,.07);
+    }
+    .qr img { width: 96px; height: 96px; padding: 6px; background: #fff; border-radius: 12px; image-rendering: pixelated; }
+    .qr p { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.7; }
+    .qr b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+    .visual {
+      display: block; width: 100%; height: auto;
+      -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 70%, transparent 100%);
+              mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 70%, transparent 100%);
+    }
+
+    .shots-wrap { position: relative; margin-top: 56px; }
+    .shots { margin: 0; padding: 8px 4px 28px; gap: 18px; scroll-padding: 0 4px; scroll-behavior: smooth; }
+    .shots img { width: 236px; max-width: none; border-radius: 24px; }
+    .nav {
+      display: grid; place-items: center; position: absolute; top: calc(50% - 30px); z-index: 2;
+      width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
+      background: #fff; color: var(--ink); box-shadow: 0 6px 20px rgba(22,33,74,.16);
+      transition: opacity .2s ease, transform .14s ease;
+    }
+    .nav:hover { transform: scale(1.06); }
+    .nav[disabled] { opacity: 0; pointer-events: none; }
+    .nav svg { width: 22px; height: 22px; }
+    .prev { left: -22px; } .next { right: -22px; }
+    .swipe { display: none; }
+    .bar { display: none; }
+  }
 
   footer { margin-top: 36px; text-align: center; font-size: 10px; color: var(--sub); line-height: 1.7; opacity: .8; padding: 0 24px; }
 
@@ -199,6 +249,8 @@
     </button>
   </div>
 
+  <div class="layout">
+  <div class="intro">
   <section class="hero fade">
     <img class="icon" src="icon.png" alt="スクたん" width="108" height="108">
     <h1>スクたん<span class="dot">.</span></h1>
@@ -214,8 +266,17 @@
     App Store で入手
   </a>
   <p class="note fade d1">iPhone 向けアプリ・無料でダウンロードできます</p>
+  <div class="qr fade d2">
+    <img src="qr.png" alt="App Store の QR コード" width="120" height="120">
+    <p><b>iPhone で読み取る</b>カメラを向けると、<br>App Store のページが開きます。</p>
+  </div>
+  </div>
+  <img class="visual fade d1" src="hero.jpg" alt="スクたんのロック画面・単語カード・ウィジェット" width="1100" height="906">
+  </div>
 
-  <div class="shots fade d2" aria-label="アプリの画面">
+  <div class="shots-wrap fade d2">
+  <button class="nav prev" type="button" aria-label="前の画面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="shots" id="shots" aria-label="アプリの画面">
     <img src="shots/1.jpg" alt="覚えた気にならない。訳を隠して、思い出してから答え合わせ。" width="506" height="1100">
     <img src="shots/2.jpg" alt="1日1分、スワイプするだけ。" width="506" height="1100">
     <img src="shots/3.jpg" alt="通知とロック画面に単語が届く" width="506" height="1100" loading="lazy">
@@ -223,6 +284,8 @@
     <img src="shots/5.jpg" alt="レベル別の単語" width="506" height="1100" loading="lazy">
     <img src="shots/6.jpg" alt="復習リスト" width="506" height="1100" loading="lazy">
     <img src="shots/7.jpg" alt="選べる見た目" width="506" height="1100" loading="lazy">
+  </div>
+  <button class="nav next" type="button" aria-label="次の画面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
   <p class="swipe fade d3">← 横にスワイプ →</p>
 
@@ -252,6 +315,20 @@
       bar.setAttribute("aria-hidden", hidden ? "false" : "true");
     }).observe(document.getElementById("get"));
   }
+
+  // PC の «前・次» の矢印
+  var shots = document.getElementById("shots");
+  var prev = document.querySelector(".prev"), next = document.querySelector(".next");
+  function step(dir) { shots.scrollBy({ left: dir * (shots.clientWidth * 0.8), behavior: "smooth" }); }
+  function update() {
+    prev.disabled = shots.scrollLeft < 8;
+    next.disabled = shots.scrollLeft + shots.clientWidth > shots.scrollWidth - 8;
+  }
+  prev.addEventListener("click", function () { step(-1); });
+  next.addEventListener("click", function () { step(1); });
+  shots.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 
   document.getElementById("share").addEventListener("click", function () {
     var data = { title: document.title, url: "https://sukutan-app.github.io/" };

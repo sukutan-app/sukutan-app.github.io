@@ -15,9 +15,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!--
   TikTok などのプロフィールに貼るリンクページ。
-  ・どこから開いても、最初から同じ紹介ページを見せる。スマホでは «App Store で入手» が画面の下にいつもある
-  ・TikTok の中では App Store が開かないことがある。ボタンを押したらまず App Store を開いてみて、
-    開かなかったときだけ «ブラウザで開く» の案内を重ねて出す
+  ・スマホでは «App Store で入手» が画面の下にいつもある
+  ・TikTok の中からは App Store が開かないので、最初に «ブラウザで開く» の案内を画面いっぱいに出す
+  ・背景の色は、画面のいちばん上では必ず --bg にする（Safari の上の帯と色がずれて、境目が見えるため）
   ・余白は 8 の倍数（細かい所だけ 4）。文字は見出し・15・13 の 3 つ
   ・画像は shots/1〜7.jpg（ストアスクショ_1.1.2 から縮小）。差し替えは同じ名前で上書きするだけ
   ★外部の読み込み（解析・フォント）を足さないこと★ 軽く、すぐ開くように。
@@ -27,7 +27,7 @@
   (function () {
     var ua = navigator.userAgent || "";
     if (/musical_ly|BytedanceWebview|TikTok|ByteLocale|trill/i.test(ua) || /[?&]tt=1/.test(location.search)) {
-      document.documentElement.className += " in-tiktok";
+      document.documentElement.className += " in-tiktok show-help";
     }
   })();
 </script>
@@ -40,6 +40,10 @@
     --accent: #e04a2c;
     --gold: #f6c04a;
     --card: rgba(255,255,255,.82);
+    /* 中心の高さ ＞ 縦の半径 なので、上の端には色がかからない */
+    --glow:
+      radial-gradient(90% 240px at 0% 260px, #fbe1d4 0%, rgba(251,225,212,0) 100%),
+      radial-gradient(80% 240px at 100% 280px, #fdf0cf 0%, rgba(253,240,207,0) 100%);
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
@@ -51,9 +55,7 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     background:
-      radial-gradient(70% 38% at 10% 0%, #fbe1d4 0%, transparent 70%),
-      radial-gradient(60% 32% at 100% 8%, #fdf0cf 0%, transparent 70%),
-      var(--bg);
+      var(--glow), var(--bg);
     background-repeat: no-repeat;
   }
   a { -webkit-tap-highlight-color: transparent; }
@@ -118,6 +120,8 @@
 
   /* ───── PC など横に広い画面 ───── */
   @media (min-width: 768px) {
+    /* 右は hero.jpg の地の色と合わせるため、色は左だけ */
+    :root { --glow: radial-gradient(50% 240px at 0% 260px, #fbe1d4 0%, rgba(251,225,212,0) 100%); }
     main { max-width: 1160px; padding: 24px clamp(28px, 4vw, 48px) 64px; }
     .top { display: flex; justify-content: flex-end; }
     .layout {
@@ -174,21 +178,35 @@
   .d1 { animation-delay: .06s; } .d2 { animation-delay: .12s; } .d3 { animation-delay: .2s; }
   @keyframes in { to { opacity: 1; transform: none; } }
 
-  /* ───── App Store が開かなかったときの案内 ───── */
-  .help { position: fixed; inset: 0; z-index: 30; background: rgba(13,20,46,.64); padding: 96px 24px 24px; }
-  .help[hidden] { display: none; }
+  /* ───── TikTok の中で開いたとき、最初に出す案内 ───── */
+  .help { display: none; }
+  .show-help { overflow: hidden; }
+  .show-help .help {
+    display: flex; flex-direction: column; align-items: center;
+    position: fixed; inset: 0; z-index: 30; overflow-y: auto;
+    padding: 96px 24px calc(24px + env(safe-area-inset-bottom)); text-align: center;
+    background: var(--glow), var(--bg); background-repeat: no-repeat;
+  }
   .help .arrow {
-    position: absolute; top: 8px; right: 16px; width: 72px; height: 72px; color: #fff;
+    position: absolute; top: 8px; right: 16px; width: 72px; height: 72px; color: var(--accent);
     animation: float 1.6s ease-in-out infinite;
   }
   @keyframes float { 50% { transform: translate(4px, -4px); } }
-  .help-card { max-width: 400px; margin: 0 auto; padding: 24px; background: #fff; border-radius: 24px; text-align: center; }
-  .help h2 { margin: 0; font-size: 20px; line-height: 32px; font-weight: 800; }
-  .help p { margin: 8px 0 24px; font-size: 15px; line-height: 24px; color: var(--sub); }
-  .help b { color: var(--ink); }
+  .help h2 { margin: 24px 0 0; font-size: 28px; line-height: 40px; font-weight: 800; }
+  .help ol {
+    list-style: none; width: 100%; max-width: 400px; margin: 32px 0 0; padding: 8px 24px;
+    background: #fff; border-radius: 24px; text-align: left; box-shadow: 0 8px 24px rgba(22,33,74,.08);
+  }
+  .help li { display: flex; align-items: center; gap: 16px; padding: 16px 0; font-size: 17px; line-height: 24px; font-weight: 700; }
+  .help li + li { border-top: 1px solid rgba(22,33,74,.08); }
+  .help li span {
+    flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--ink); color: #fff; font-size: 15px;
+  }
+  .help li:last-child span { margin-right: -8px; } /* 「 の左の空きを詰めて、1 行目と頭をそろえる */
   .help button {
-    width: 100%; height: 56px; border: none; border-radius: 16px; cursor: pointer;
-    background: var(--bg); color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800;
+    flex: none; height: 48px; margin-top: 16px; padding: 0 24px; border: none; background: none; cursor: pointer;
+    color: var(--sub); font-family: inherit; font-size: 15px; font-weight: 700;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -263,35 +281,31 @@
   </footer>
 </main>
 
-<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title">
   <svg class="arrow" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 82 L80 24"/><path d="M46 22 H82 V58"/></svg>
-  <div class="help-card">
-    <h2 id="help-title">ブラウザで開いてください</h2>
-    <p>右上の「…」を押して<br><b>「ブラウザで開く」</b>を選ぶと、<br>App Store に進めます。</p>
-    <button type="button" id="help-close">閉じる</button>
-  </div>
+  <img class="icon" src="icon.png" alt="スクたん" width="88" height="88">
+  <h2 id="help-title">ブラウザで開くと<br>ダウンロードできます</h2>
+  <ol>
+    <li><span>1</span>右上の「…」を押す</li>
+    <li><span>2</span>「ブラウザで開く」を選ぶ</li>
+  </ol>
+  <button type="button" id="help-close">先にアプリの紹介を見る</button>
 </div>
 
 <div class="toast" id="toast">リンクをコピーしました</div>
 
 <script>
-  // TikTok の中：まず App Store を開いてみて、画面が切り替わらなければ案内を出す
-  var help = document.getElementById("help"), helpTimer;
-  function closeHelp() { help.hidden = true; }
+  // TikTok の中からは App Store が開かない（2026-12-20 に iPhone で確認）ので、最初に案内を出す。
+  // 紹介を見てからボタンを押したときも、同じ案内に戻す
+  var root = document.documentElement, page = document.querySelector("main");
+  function showHelp(on) { root.classList.toggle("show-help", on); page.inert = on; }
+  if (root.classList.contains("in-tiktok")) showHelp(true);
   document.getElementById("get").addEventListener("click", function (event) {
-    if (!document.documentElement.classList.contains("in-tiktok")) return;
+    if (!root.classList.contains("in-tiktok")) return;
     event.preventDefault();
-    clearTimeout(helpTimer);
-    helpTimer = setTimeout(function () {
-      help.hidden = false;
-      document.getElementById("help-close").focus({ preventScroll: true });
-    }, 1000);
-    location.href = this.href.replace("https://", "itms-apps://");
+    showHelp(true);
   });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(helpTimer); });
-  window.addEventListener("pagehide", function () { clearTimeout(helpTimer); });
-  document.getElementById("help-close").addEventListener("click", closeHelp);
-  help.addEventListener("click", function (event) { if (event.target === help) closeHelp(); });
+  document.getElementById("help-close").addEventListener("click", function () { showHelp(false); });
 
   // PC の «前・次» の矢印
   var shots = document.getElementById("shots");

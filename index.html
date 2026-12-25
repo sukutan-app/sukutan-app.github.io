@@ -6,10 +6,10 @@
 <title>スクたん｜TOEIC 英単語・赤シート単語帳</title>
 <meta name="description" content="赤シートで隠して覚える、TOEIC 英単語アプリ。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sukutan.3tbstudio.com/">
+<meta property="og:url" content="https://sukutan-app.github.io/">
 <meta property="og:title" content="スクたん｜TOEIC 英単語・赤シート単語帳">
 <meta property="og:description" content="赤シートで隠して覚える、TOEIC 英単語アプリ。">
-<meta property="og:image" content="https://sukutan.3tbstudio.com/og.jpg">
+<meta property="og:image" content="https://sukutan-app.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f2ee">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,7 +19,7 @@
   ・TikTok の中からは App Store が開かないので、最初に «ブラウザで開く» の案内を画面いっぱいに出す
   ・背景の色は、画面のいちばん上では必ず --bg にする（Safari の上の帯と色がずれて、境目が見えるため）
   ・余白は 8 の倍数（細かい所だけ 4）。文字は見出し・15・13 の 3 つ
-  ・画像は shots/1〜10.jpg（ストアスクショ_1.3_確定_6.3インチ から 506×1100 に縮小）。差し替えは同じ名前で上書きするだけ
+  ・画像は shots/1〜7.jpg（ストアスクショ_1.1.2 から縮小）。差し替えは同じ名前で上書きするだけ
   ★外部の読み込み（解析・フォント）を足さないこと★ 軽く、すぐ開くように。
   動作確認：末尾に ?tt=1 をつけると TikTok の中と同じ動きになる。
 -->
@@ -120,6 +120,8 @@
 
   /* ───── PC など横に広い画面 ───── */
   @media (min-width: 768px) {
+    /* 右は hero.jpg の地の色と合わせるため、色は左だけ */
+    :root { --glow: radial-gradient(50% 240px at 0% 260px, #fbe1d4 0%, rgba(251,225,212,0) 100%); }
     main { max-width: 1160px; padding: 24px clamp(28px, 4vw, 48px) 64px; }
     .top { display: flex; justify-content: flex-end; }
     .layout {
@@ -144,15 +146,11 @@
     .qr img { width: 96px; height: 96px; padding: 6px; background: #fff; border-radius: 12px; image-rendering: pixelated; }
     .qr p { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.7; }
     .qr b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
-    /* スクショ 3 枚を扇形に重ねる。すぐ下に並ぶ 1〜4 枚目とは別のものを使う */
-    .visual { display: flex; justify-content: center; align-items: center; padding: 24px 0 32px; }
-    .visual img {
-      width: 38%; max-width: 224px; height: auto; border-radius: 24px;
-      box-shadow: 0 16px 40px rgba(22,33,74,.2);
+    .visual {
+      display: block; width: 100%; height: auto;
+      -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 70%, transparent 100%);
+              mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 70%, transparent 100%);
     }
-    .visual img:nth-child(1) { transform: translate(24px, 16px) rotate(-6deg); }
-    .visual img:nth-child(2) { position: relative; z-index: 1; }
-    .visual img:nth-child(3) { transform: translate(-24px, 16px) rotate(6deg); }
 
     .shots-wrap { position: relative; margin-top: 56px; }
     .shots { margin: 0; padding: 8px 4px 28px; gap: 18px; scroll-padding: 0 4px; scroll-behavior: smooth; }
@@ -243,7 +241,7 @@
       <p class="lead"><span>赤シートで隠して覚える、</span><span>TOEIC 英単語。</span></p>
     </div>
     <div class="chips">
-      <span class="chip">TOEIC 単語 2,000 語以上</span>
+      <span class="chip">TOEIC 単語 1,600 語以上</span>
       <span class="chip">ウィジェット対応</span>
     </div>
   </section>
@@ -260,26 +258,19 @@
     <p><b>iPhone で読み取る</b>カメラを向けると、<br>App Store のページが開きます。</p>
   </div>
   </div>
-  <div class="visual fade d1" aria-hidden="true">
-    <img src="shots/5.jpg" alt="" width="506" height="1100">
-    <img src="shots/7.jpg" alt="" width="506" height="1100">
-    <img src="shots/8.jpg" alt="" width="506" height="1100">
-  </div>
+  <img class="visual fade d1" src="hero.jpg" alt="スクたんのロック画面・単語カード・ウィジェット" width="1100" height="906">
   </div>
 
   <div class="shots-wrap fade d2">
   <button class="nav prev" type="button" aria-label="前の画面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   <div class="shots" id="shots" aria-label="アプリの画面">
-    <img src="shots/1.jpg" alt="隠して、思い出す。TOEIC 英単語の赤シートアプリ。" width="506" height="1100">
-    <img src="shots/2.jpg" alt="タップで、答え合わせ。わかったら○、まだなら×。" width="506" height="1100">
-    <img src="shots/3.jpg" alt="忘れたころに、また出てくる。まだの単語を、間をあけてクイズに。" width="506" height="1100" loading="lazy">
-    <img src="shots/4.jpg" alt="覚え方は、3つ。単語から、日本語から、例文から。" width="506" height="1100" loading="lazy">
-    <img src="shots/5.jpg" alt="2,004語を、レベル別に。600点から900点まで。" width="506" height="1100" loading="lazy">
-    <img src="shots/6.jpg" alt="会議も、契約も、場面ごとに。16の場面から、組み合わせて学習。" width="506" height="1100" loading="lazy">
-    <img src="shots/7.jpg" alt="耳でも、覚える。聞き流しは、4か国の発音から。" width="506" height="1100" loading="lazy">
-    <img src="shots/8.jpg" alt="開かなくても、目に入る。ロック画面と通知に、単語が届きます。" width="506" height="1100" loading="lazy">
-    <img src="shots/9.jpg" alt="1語から、広がる。例文、よく使う形、類語、派生語まで。" width="506" height="1100" loading="lazy">
-    <img src="shots/10.jpg" alt="見た目も、自分好みに。壁紙とフォントを、選べます。" width="506" height="1100" loading="lazy">
+    <img src="shots/1.jpg" alt="覚えた気にならない。訳を隠して、思い出してから答え合わせ。" width="506" height="1100">
+    <img src="shots/2.jpg" alt="1日1分、スワイプするだけ。" width="506" height="1100">
+    <img src="shots/3.jpg" alt="通知とロック画面に単語が届く" width="506" height="1100" loading="lazy">
+    <img src="shots/4.jpg" alt="ホーム画面のウィジェット" width="506" height="1100" loading="lazy">
+    <img src="shots/5.jpg" alt="レベル別の単語" width="506" height="1100" loading="lazy">
+    <img src="shots/6.jpg" alt="復習リスト" width="506" height="1100" loading="lazy">
+    <img src="shots/7.jpg" alt="選べる見た目" width="506" height="1100" loading="lazy">
   </div>
   <button class="nav next" type="button" aria-label="次の画面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
@@ -331,7 +322,7 @@
   update();
 
   document.getElementById("share").addEventListener("click", function () {
-    var data = { title: document.title, url: "https://sukutan.3tbstudio.com/" };
+    var data = { title: document.title, url: "https://sukutan-app.github.io/" };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     navigator.clipboard.writeText(data.url).then(function () {
       var t = document.getElementById("toast");
